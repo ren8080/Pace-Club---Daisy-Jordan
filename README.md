@@ -6,14 +6,14 @@ Pace Club - Emerging Technology: Mobile Sensors
 ## Roster and roles
 | Role | Name |
 |---|---|
-| Team Leader | Caluscusin, KC |
-| Product and Design Lead | Sobrepena, Karen |
-| Web Lead | Cantes, Jonalyn |
-| Mobile Lead | Caoile, Mark Christian |
-| Backend and Security Lead | Quinones, Richmel |
-| DevOps Lead | Pilon, Shannel |
-| Quality and Demo Lead | |
-| Documentation and Integration Lead | |
+| Team Leader | KC Louise Caluscusin |
+| Product and Design Lead | Ma. Karen Sobrepena |
+| Web Lead | Jonalyn Cantes |
+| Mobile Lead | Mark Christian Caoile |
+| Backend and Security Lead | Richmel Quinones |
+| DevOps Lead | Shannel Pilon |
+| Quality and Demo Lead | KC Louise Caluscusin |
+| Documentation and Integration Lead | Shannel Pilon |
 
 ## Links
 - [Docs folder](docs/)
