@@ -1,4 +1,4 @@
-# Pace-Club---LBC
+# Pace_Club_LBC
 
 ## Theme
 Pace Club - Emerging Technology: Mobile Sensors
