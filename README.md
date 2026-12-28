@@ -14,3 +14,7 @@ Pace Club - Emerging Technology: Mobile Sensors
 | DevOps Lead | Pilon, Shannel |
 | Quality and Demo Lead | |
 | Documentation and Integration Lead | |
+
+## Links
+- [Docs folder](docs/)
+- 
