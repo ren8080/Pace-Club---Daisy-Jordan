@@ -26,3 +26,6 @@ Weak signal: recording continues, and the data stays on the phone until it can s
 | Flagged | Marked as suspicious | Appealed, Rejected |
 | Appealed | Waiting for the moderator | Verified, Rejected |
 | Rejected | Not counted | None |
+
+## Sensor state diagram
+![Mobile sensor states](Pace_Club_Sensor_State_Diagram_.drawio.png)
