@@ -1,31 +1,32 @@
 # Workflow
 
 ## What and why
-Pace Club is an activity tracker with clubs and challenges. An athlete records a run, ride, or walk, then submits it with a photo. The system checks each activity and either verifies or flags it. An athlete can appeal a flagged activity, and a moderator makes the final decision. Only verified activities count in club challenges, so the leaderboard stays fair.
+Pace Club is an activity tracker with clubs and challenges. An athlete records a run, walk, hike, or cycle, then submits it with a photo. The system validates each run. A moderator reviews flagged or reported runs, and the athlete can appeal a rejection within 72 hours. Only verified runs count, so the leaderboard stays fair.
 
 ## Users
-- Athlete: records, submits, and appeals
-- Club admin or coach: creates clubs and challenges
-- Moderator: reviews appeals
+- Athlete: joins clubs and challenges, records, submits, reports, and appeals
+- Club admin or coach: gives challenges
+- Moderator: reviews flagged runs and appeals
 
 ## Diagram
 ![Pace Club workflow](worflow.drawio.png)
 
-Exception path: a suspicious activity is flagged. The athlete can appeal, and the moderator accepts or rejects it.
+Exception path: a flagged or reported run goes to a moderator. A rejected run can be appealed once, and a different moderator checks it.
 
-Weak signal: recording continues, and the data stays on the phone until it can sync.
+No internet: the run is saved on the phone and uploaded later.
 
 ## States of the main item (Activity)
 | State | Meaning | Next states |
 |---|---|---|
-| Recording | The activity is being recorded | Paused, Completed |
-| Paused | Recording is on hold | Recording, Completed |
-| Completed | Recording ended, not yet submitted | Submitted |
-| Submitted | Waiting for the check | Verified, Flagged |
-| Verified | Counted in challenges | None |
-| Flagged | Marked as suspicious | Appealed, Rejected |
-| Appealed | Waiting for the moderator | Verified, Rejected |
-| Rejected | Not counted | None |
+| Recording | The run is being recorded | Paused, Completed, Discarded |
+| Paused | Auto-paused while not moving | Recording |
+| Discarded | Removed by the athlete, not counted | None |
+| Completed | Stopped, not yet submitted | Submitted |
+| Submitted | Waiting for validation | Verified, Flagged |
+| Verified | Counted | Flagged (if reported) |
+| Flagged | Waiting for moderator review | Verified, Rejected |
+| Rejected | Upheld by the moderator | Appealed |
+| Appealed | Waiting for a different moderator | Verified, Rejected |
 
 ## Sensor state diagram
 ![Mobile sensor states](Pace_Club_Sensor_State_Diagram_.drawio.png)
