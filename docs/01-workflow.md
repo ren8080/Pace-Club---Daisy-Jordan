@@ -21,11 +21,12 @@ No internet: the run is saved on the phone and uploaded later.
 | Recording | The run is being recorded | Paused, Completed, Discarded |
 | Paused | Auto-paused while not moving | Recording |
 | Discarded | Removed by the athlete, not counted | None |
-| Completed | Stopped, not yet submitted | Submitted |
+| Completed | Stopped, not yet submitted | Submitted, Pending |
+| Pending | Saved on the phone, waiting for internet | Submitted |
 | Submitted | Waiting for validation | Verified, Flagged |
 | Verified | Counted | Flagged (if reported) |
 | Flagged | Waiting for moderator review | Verified, Rejected |
-| Rejected | Upheld by the moderator | Appealed |
+| Rejected | Upheld by the moderator | Appealed, or stays Rejected after 72 hours |
 | Appealed | Waiting for a different moderator | Verified, Rejected |
 
 ## Sensor state diagram
