@@ -1,7 +1,5 @@
 # Analysis
 
-Based on the Pace Club workflow, mobile sensors state diagram and ERD. Items marked **(proposed)** are not settled by those diagrams and need the team's agreement.
-
 ## 1. Must requirements
 
 Roles: **Athlete**, **Club admin/coach**, **Moderator**.
@@ -135,11 +133,3 @@ The pass marks below are **(proposed)**.
 | 3 | Phones lack sensors, or GPS and step readings are inaccurate | List the sensors on each test phone, then repeat a measured 1 km route 5 times | GPS and at least 3 other sensors present; distance within 5% |
 | 4 | Offline runs are lost or uploaded twice | Record in airplane mode, close the app, reopen, reconnect and interrupt the upload | Every run arrives exactly once |
 | 5 | Routes, location or birth date reach the wrong people | Write the access rules first, then try to read another user's data with a test account; view a feed map of a run that starts at home | All forbidden reads refused; team agrees how to hide start and end points |
-
-## 5. Open questions
-
-1. Who can create a club, and who makes someone a moderator?
-2. How are points earned?
-3. Does a GPX import from the web need a photo, and can it count toward challenges? It has no phone sensor data, so some checks cannot run.
-4. Can an athlete hide a run, or the start and end of a route? The ERD has no field for this.
-5. Where is the trusted contact for live location stored? The ERD has no field or table for it.
