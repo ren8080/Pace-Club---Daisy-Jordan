@@ -103,7 +103,7 @@ How doubtful activities are reviewed and contested.
 ### Roles
 What staff and athletes can do.
 
-- **R-34** As staff, moderators and club admins or coaches only facilitate, create challenges and review athletes' activities.
+- **R-34** A Moderators only facilitate, create challenges and review athletes' activities.
 - **R-35** A moderator is not an athlete.
 - **R-36** A club admin or coach can also be an athlete.
 - **R-37** A club admin or coach manages and reviews only their own club. A moderator can do so for any club.
