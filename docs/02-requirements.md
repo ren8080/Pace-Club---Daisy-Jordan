@@ -1,39 +1,74 @@
-# Business Requirements
+# Requirements and Rules (Pace Club)
 
-The five floor requirements are all **Must**. Requirements are aligned with the Pace Club workflow and Analysis.
+## 1. Functional requirements
 
-| ID | Requirement | Priority | Workflow Step | Business Rule / Acceptance Condition |
+Priority: **Must** = needed for the first release, **Should** = in the workflow but beyond the basics, **Could** = optional.
+
+| ID | The app shall | Priority | Workflow step | Rules |
 |---|---|---|---|---|
-| BR-01 | A new user can register and log in. | Must | Register / Log in | A club is optional. A user without a club can still record runs and view personal history and personal bests. |
-| BR-02 | A club admin or coach can create and publish a challenge. | Must | Give challenge | Each challenge has a name, activity, goal, start and end dates, level, and entry method. |
-| BR-03 | An athlete can join an existing club or continue without joining one. | Must | Join club; Join a club? | Club membership gives access to the club's challenges and feed. A user may join multiple clubs but can only have one membership per club. Choosing No allows the athlete to continue as a solo user. |
-| BR-04 | An athlete can join a challenge when its entry conditions are met. | Must | Join challenge | Beginner challenges are open. Intermediate challenges require points. Advanced challenges require a qualifying time. Optional charity challenges use a pledge-per-kilometre entry method; no real payment processing is required. |
-| BR-05 | An athlete can select run, walk, hike, or cycle before recording. | Must | Pick activity; Set sensors by sport | Run, walk, and hike use available selected sensors. Cycling disables the step counter. Missing sensors may be skipped. |
-| BR-06 | The app requests location and motion permissions and checks the weather before recording. | Must | Permissions; Permission allowed?; Check weather; Recording blocked | Recording is blocked if required location or motion permission is denied. The app explains the problem and offers to open phone Settings. Risky heat or rain produces a warning, but the athlete may still start. |
-| BR-07 | The app records sensor data and displays live statistics with audio pace cues. | Must | All selected sensors record; Sensor fusion; Live stats + audio cues | Selected available sensors record at the same time. The app combines GPS and motion readings to calculate route, distance, pace, and other statistics. Audio announces distance and pace every kilometre, even offline or with the screen off. A lap button marks phases. |
-| BR-08 | Recording continues during weak GPS signal or loss of internet connectivity. | Must | No internet while running | Run data is saved on the phone. GPS gaps may be estimated using steps and heading. GPS, statistics, and audio cues continue offline. Map images and live-location sharing may be unavailable until connectivity returns. |
-| BR-09 | The app automatically pauses and resumes a run based on movement. | Must | Paused; stop moving: pause; move again: resume | The app automatically pauses when the athlete stops moving. Recording resumes when movement is detected. Paused time and distance are excluded from the run totals. |
-| BR-10 | The app provides a desk simulation mode for testing. | Must | Desk simulation mode; Simulated?; END: test run only | The tester turns on simulation before starting. Fake GPS and sensor readings are used. Simulated runs are marked Simulated and excluded from the feed, leaderboard, and personal bests. |
-| BR-11 | The app attempts to recover a failed sensor and use backup sensors. | Must | Sensor error; Try recovery; Fallback to backup sensors; Continue with remaining sensors | The app restarts or recalibrates the failed sensor and checks it again. If recovery fails, available backup sensors are used. Remaining working sensors continue recording, and missing data is identified. |
-| BR-12 | The app protects an active run when the battery is low or the app closes unexpectedly. | Must | Low battery; Reopen app; Run discarded | The app warns the athlete and automatically saves run data on the phone. If the app closes or the phone shuts off, the athlete can resume, submit, or discard the saved run after reopening. A discarded run is not counted. |
-| BR-13 | The app announces challenge completion and allows the athlete to stop the run and view its summary. | Must | Challenge complete; Completed: stop the run; Finish | Reaching a challenge goal does not automatically stop recording. The athlete must tap Stop. Sensors then stop, and the summary shows the route, kilometre and lap splits, average pace, and fastest pace. The finish screen shows route, pace, rank, and badges. |
-| BR-14 | An athlete must attach a photo before submitting a run. | Must | Submit with photo (required) | The athlete can take a photo or choose one from the gallery. Submission stays locked until a photo is attached. |
-| BR-15 | A run recorded without internet is uploaded when connectivity returns. | Must | Save on phone (pending); Upload failed: retry | The run and its photo are saved together on the phone. They upload automatically when internet returns. Failed uploads are retried using the same run ID to prevent duplicates. Pending runs do not affect the leaderboard. |
-| BR-16 | The app validates each submitted activity and marks it Verified or Flagged. | Must | Validate; Flagged?; Verified | Validation checks GPS speed against steps, compass and gyroscope against route heading, barometer against GPS height, pace range, and GPS jumps or gaps. Suspicious activities are flagged. Activities that pass validation are marked Verified and the athlete is notified. |
-| BR-17 | A club member can report a posted run and select a reason. | Must | Report activity; member reports; remove while in review | A club member can flag a posted run and select a reason. The reported run is removed from the leaderboard while under review. A report alone does not determine whether the run is invalid. |
-| BR-18 | A moderator can review a flagged or reported run using available evidence. | Must | Review flag; Rejected; Restore to leaderboard | The review screen shows the map, speed graph, highlighted problem area, failed validation check, and report reason. A moderator cannot review their own run or a report they submitted. The moderator can restore or reject the run. |
-| BR-19 | An athlete can appeal a rejected run within 72 hours. | Must | Appeal; Appeal within 72 hours?; Final; Restore to leaderboard | Only one appeal is allowed per rejected run. The athlete must provide an explanation and proof. A different moderator reviews the appeal. If the rejection is upheld, the run stays rejected. If overturned, the run is restored to the leaderboard and is not posted to the feed again. |
-| BR-20 | The leaderboard updates when eligible runs are verified and includes a Most Improved board. | Must | Ranking rules; Live leaderboard; Most Improved board | Only eligible verified runs count. Distance ranks the most verified kilometres, time trial ranks the fastest time, and consistency ranks the most sessions. Ties go to whoever reached the result first, based on activity time rather than upload time. Most Improved ranks progress against the athlete's previous performance. |
-| BR-21 | Verified, non-simulated runs of club or challenge members appear in the relevant feed. | Must | Feed; In a club or challenge? | Posted runs include their photo, route, and statistics. Only relevant club or challenge participants can see the feed post. Runs from athletes without a club or challenge remain in private history. |
-| BR-22 | Club members can give kudos and comment on posted runs. | Must | Kudos + comments | Members of the relevant club can give kudos and write comments on posted runs. |
-| BR-23 | An athlete can view personal analytics and personal bests. | Must | Analytics (after sync); Stats + personal bests; Streak with rest days | Analytics include pace, distance, personal bests, trends, first-half versus second-half performance, moving and stopped time, challenge progress, points, and club totals. Rest days do not break an athlete's streak. Analytics update after data sync. |
-| BR-24 | An athlete can import a GPX file through the web application. | Should | GPX import; check first; add to history | The uploaded GPX file is checked first. Once verified, the imported activity is added to the athlete's run history. The team must confirm photo requirements and challenge eligibility for imported activities. |
-| BR-25 | An athlete can view run history and club statistics through the web application. | Should | Run history; Club stats; view stats | Run history lists verified activities by date with route, pace, and distance. Club statistics show total club distance, active members, and rankings over time. |
+| FR-01 | Let users register and log in | Must | Register / Log in | R-03 |
+| FR-02 | Let athletes join a club and get its challenges and feed | Must | Join a club?, Join club | R-01 to R-03 |
+| FR-03 | Let a club admin or coach create challenges | Must | Give challenge | R-04 |
+| FR-04 | Let athletes join challenges and track progress | Must | Join challenge, Challenge complete | R-05, R-06 |
+| FR-05 | Record walk, run, cycling and hike activities with GPS plus at least two other sensors (accelerometer, barometer or gyroscope), with auto-pause and backup sensors | Must | Pick activity, Permissions, Permission allowed?, Recording blocked, Set sensors by sport, All selected sensors record, Sensor fusion, Paused, Sensor error, Try recovery, Fallback to backup sensors, Continue with remaining sensors | R-07 to R-16 |
+| FR-06 | Show live distance, time, pace and splits, with an audio pace cue each km | Must | Live stats + audio cues, Completed: stop the run | R-17 |
+| FR-07 | Keep recording on weak GPS signal or without internet, and upload later | Must | No internet while running, Internet?, Save on phone (pending), Upload failed: retry | R-14, R-19 |
+| FR-08 | Require a photo when a mobile activity is submitted | Must | Submit with photo | R-18 |
+| FR-09 | Check each activity and verify or flag it | Must | Validate, Flagged?, Verified | R-20 |
+| FR-10 | Show a club feed with photos, kudos and comments | Must | In a club or challenge?, Feed, Kudos + comments | R-22 |
+| FR-11 | Show live club and challenge leaderboards | Must | Ranking rules, Live leaderboard | R-22 to R-24 |
+| FR-12 | Let members report a run and moderators review it | Must | Report activity, Review flag, Restore to leaderboard | R-25, R-26 |
+| FR-13 | Let athletes appeal a rejected run | Must | Rejected, Appeal, Final | R-27, R-28 |
+| FR-14 | Show history, pace, distance, totals and personal bests | Must | Analytics (after sync), Stats + personal bests | R-03, R-22 |
+| FR-15 | Provide desk simulation for testing | Must | Desk simulation mode, Simulated? | R-21 |
+| FR-16 | Award points for challenge progress and entry | Must | Analytics (after sync), Join challenge | R-05, R-06 |
+| FR-17 | Let athletes resume, submit or discard a run after the app closes, and warn on low battery | Should | Low battery, Reopen app, Run discarded |  |
+| FR-18 | Award badges | Should | Finish |  |
+| FR-19 | Show a most-improved leaderboard | Should | Most Improved board |  |
+| FR-20 | Show streaks that allow rest days | Should | Streak with rest days |  |
+| FR-21 | Share live location with a trusted contact | Should | Live location (optional) |  |
+| FR-22 | Warn about heat or rain before the start | Should | Check weather |  |
+| FR-23 | On the web, import GPX files and show run history and club stats | Should | GPX import, Run history, Club stats | R-20 |
+| FR-24 | Let participants record a charity pledge per km, with no real payment | Could | Join challenge |  |
 
-## Five Floor Requirements (all Must)
+## 2. Rules
 
-- Live GPS recording that continues on a weak signal.
-- Feed with run photos, kudos, and comments.
-- Clubs, challenges, and a live leaderboard.
-- Run flagging and an appeal process.
-- Analytics for pace, distance, and personal bests.
+### Clubs
+- **R-01** A user can join clubs.
+- **R-02** A user can join more than one club. Club names are unique.
+- **R-03** A club is optional. Without one, a user can still record and see history and personal bests.
+
+### Challenges
+- **R-04** A challenge belongs to a club and has a name, sport, goal, dates, level and way of entry.
+- **R-05** Entry: beginner is open, intermediate needs points, advanced needs a qualifying time.
+- **R-06** Only verified runs of the right sport within the challenge dates count **(proposed)**.
+
+### Recording
+- **R-07** Recording needs location and motion access.
+- **R-08** A movement change must hold for 5 s before it is accepted.
+- **R-09** Still means no steps and under 2 km/h. After 10 s the timer pauses. It resumes on steps or at 2 km/h or more.
+- **R-10** Slow walk is under 100 steps/min, fast walk is 100 to 139, and running is 140 or more.
+- **R-11** With Cycle selected, no steps and 2 km/h or more counts as cycling.
+- **R-12** Over 45 km/h for 30 s, or engine vibration with no steps, counts as a vehicle and is not counted.
+- **R-13** GPS is strong at 20 m accuracy or better and weak above 20 m. It is lost after 30 s without signal.
+- **R-14** When GPS is weak, position is estimated from steps and heading. When it is lost, walking and running estimates continue, and cycling notes the gap.
+- **R-15** A sensor with no readings for 5 s is treated as failed and its backup is used.
+- **R-16** Height is added only while moving, from changes of 1 m or more over 10 s.
+- **R-17** Pace is based on distance and moving time. Paused time is excluded.
+
+### Submitting and checking
+- **R-18** Submit stays locked until a photo is added.
+- **R-19** Without internet the run waits on the phone. A retry uses the same run ID, so no duplicate is made.
+- **R-20** Checks cover speed against steps, heading against route, barometer against GPS height, pace range, and GPS jumps or gaps.
+- **R-21** Simulated runs never enter the feed, leaderboard or personal bests.
+- **R-22** Only verified, non-simulated runs are posted and ranked.
+
+### Ranking
+- **R-23** Distance ranks the most verified km, time trial the fastest time, and consistency the most sessions.
+- **R-24** In a tie, whoever reached the result first ranks higher.
+
+### Reports and appeals
+- **R-25** A reported run leaves the leaderboard while it is under review.
+- **R-26** If the report was wrong, the run is restored.
+- **R-27** A rejected athlete is told which check failed and can appeal once, within 72 hours.
+- **R-28** A different moderator decides the appeal.
