@@ -41,7 +41,7 @@ Priority: **Must** = needed for the first release, **Should** = in the workflow 
 ### Challenges
 - **R-04** A challenge belongs to a club and has a name, sport, goal, dates, level and way of entry.
 - **R-05** Entry: beginner is open, intermediate needs points, advanced needs a qualifying time.
-- **R-06** Only verified runs of the right sport within the challenge dates count **(proposed)**.
+- **R-06** Only verified runs of the right sport within the challenge dates count.
 
 ### Recording
 - **R-07** Recording needs location and motion access.
