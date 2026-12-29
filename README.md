@@ -17,4 +17,4 @@ Pace Club - Emerging Technology: Mobile Sensors
 
 ## Links
 - [Docs folder](docs/)
-- 
+- - [Backlog board](https://github.com/users/ren8080/projects/2)
