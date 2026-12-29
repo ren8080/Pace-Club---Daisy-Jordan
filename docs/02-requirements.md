@@ -3,9 +3,9 @@
 ## 1. Functional requirements
 
 Priority:
-**Must** = needed for the first release
-**Should** = in the workflow but beyond the basics
-**Could** = optional.
+- **Must** = needed for the first release
+- **Should** = in the workflow but beyond the basics
+- **Could** = optional.
 
 | ID | The app shall | Priority | Workflow step | Rules |
 |---|---|---|---|---|
