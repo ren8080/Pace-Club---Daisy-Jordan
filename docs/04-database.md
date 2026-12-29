@@ -7,7 +7,7 @@ The data needs more than two simple tables, so an ERD applies.
 
 ## Tables
 - People and clubs: users, clubs, club_members
-- Challenges: challenges, challenge_participation, challenge_activities
+- Challenges: challenges, challenge_participants, challenge_activities
 - Activities: activities, track_points, activity_splits, activity_photos
 - Checking: validation_checks, flags, appeals
 - Feed: kudos, comments
