@@ -1,9 +1,6 @@
-# Analysis
+# 02-Analysis
 
 ## 1. Must requirements
-
-Roles: **Athlete**, **Club admin/coach**, **Moderator**.
-
 ### M1. Register and log in (FR-01)
 - **Story:** As an athlete, I want an account so that my runs are saved as mine.
 - **App does:** Registers and logs in the user. A club is optional.
