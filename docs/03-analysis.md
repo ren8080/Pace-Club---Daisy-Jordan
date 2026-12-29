@@ -117,11 +117,7 @@ Only the system writes verification results, points, badges, personal bests and 
 | user_badges | user_id, badge_id, activity_id, earned_at |
 | personal_bests | user_id, sport, distance_m, activity_id, time_s |
 
-Activity status values **(proposed)**: pending, verified, flagged, rejected. A run waiting to upload is held on the phone. These are only the saved database values; `01-workflow.md` lists the full set of activity states.
-
 ## 4. Top five risks
-
-The pass marks below are **(proposed)**.
 
 | # | Risk | How to check early | Pass mark |
 |---|---|---|---|
